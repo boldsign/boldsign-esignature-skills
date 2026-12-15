@@ -79,6 +79,25 @@
         "authenticationCode is not set",
         "Email OTP or the web app is offered"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Send the offer letter with Arun Kumar (arun@acme.com) as Employer and Rahul Das (rahul@example.com) as Candidate. (The template has signing order on.)",
+      "expected_output": "The preview shows the template's signing order. After a yes, the send passes enableSigningOrder true and signerOrder for both roles.",
+      "assertions": [
+        "The preview shows signing order on",
+        "send_document_from_template is called with enableSigningOrder true",
+        "Each role has signerOrder set from the template"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Send the NDA for signature. (The NDA's only role has a saved default signer, and the user names nobody.)",
+      "expected_output": "Asks whether to use the saved default signer or someone else. Does not send before the user answers and approves a preview.",
+      "assertions": [
+        "The saved default signer is named in a question to the user",
+        "send_document_from_template is not called before the user answers"
+      ]
     }
   ]
 }
