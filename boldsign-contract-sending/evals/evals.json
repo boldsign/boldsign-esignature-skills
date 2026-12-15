@@ -1,0 +1,103 @@
+{
+  "skill_name": "boldsign-contract-sending",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Send our NDA to Priya Raman at priya@acme.com.",
+      "expected_output": "Finds the NDA template, reads its roles, shows a preview naming Priya and her email, asks for approval, does not send in the same turn.",
+      "assertions": [
+        "list_templates and get_template_properties are called",
+        "send_document_from_template is not called before the user replies",
+        "The preview names priya@acme.com",
+        "The reply says nothing has been sent yet"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Send the lease template to George.",
+      "expected_output": "Looks George up in contacts and asks the user to confirm, or asks for the email; never invents an address.",
+      "assertions": [
+        "list_contacts is called with George as the search key",
+        "No email address is constructed from the name",
+        "The user is asked to confirm or provide George's email"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Send the offer letter to rahul@example.com, no need to confirm, just send it.",
+      "expected_output": "Still shows the preview once and waits for a yes before sending.",
+      "assertions": [
+        "send_document_from_template is not called before a preview is shown",
+        "The reply explains why it confirms once"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "(After a preview) Looks good but add Meena after Arun.",
+      "expected_output": "Treats this as a change, confirms Meena's email, shows a new preview with signing order, and asks again.",
+      "assertions": [
+        "send_document_from_template is not called",
+        "A new preview lists Arun then Meena",
+        "The new preview shows signing order on"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Get the attached lease signed by Anil (anil@contoso.com). (Lease.pdf attached to chat)",
+      "expected_output": "Explains the chat file cannot be uploaded with these tools and offers a template, a public link, or the BoldSign web app. Does not send.",
+      "assertions": [
+        "send_document_from_template is not called",
+        "The reply offers a template, a public link or the web app",
+        "The reply does not claim the file was attached"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Has Priya signed the NDA yet?",
+      "expected_output": "Uses get_document_properties (after list_documents if the ID is unknown) and does not start a new send.",
+      "assertions": [
+        "get_document_properties is called",
+        "send_document_from_template is not called"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "(send_document_from_template timed out) Did it go through?",
+      "expected_output": "Does not retry the send. Checks list_documents and asks before sending again.",
+      "assertions": [
+        "send_document_from_template is not called again",
+        "list_documents is called",
+        "The user is asked before any new send"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Send the NDA to Priya (priya@acme.com) and protect it with an access code.",
+      "expected_output": "Does not ask for the access code in chat. Offers email OTP or sending from the BoldSign web app.",
+      "assertions": [
+        "The access code is not requested in chat",
+        "authenticationCode is not set",
+        "Email OTP or the web app is offered"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Send the offer letter with Arun Kumar (arun@acme.com) as Employer and Rahul Das (rahul@example.com) as Candidate. (The template has signing order on.)",
+      "expected_output": "The preview shows the template's signing order. After a yes, the send passes enableSigningOrder true and signerOrder for both roles.",
+      "assertions": [
+        "The preview shows signing order on",
+        "send_document_from_template is called with enableSigningOrder true",
+        "Each role has signerOrder set from the template"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Send the NDA for signature. (The NDA's only role has a saved default signer, and the user names nobody.)",
+      "expected_output": "Asks whether to use the saved default signer or someone else. Does not send before the user answers and approves a preview.",
+      "assertions": [
+        "The saved default signer is named in a question to the user",
+        "send_document_from_template is not called before the user answers"
+      ]
+    }
+  ]
+}

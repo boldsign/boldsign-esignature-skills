@@ -4,6 +4,15 @@ A skill for generating BoldSign eSignature integration guidance and code scaffol
 
 This repository packages the `BoldSign/` skill folder with the root `SKILL.md` entrypoint and stack- and workflow-specific reference files.
 
+## Skills in this repository
+
+| Skill | Folder | For |
+|---|---|---|
+| BoldSign eSignature integration | [`BoldSign/`](BoldSign/) | Developers building a BoldSign integration in .NET, Node.js, Python or PHP |
+| BoldSign contract sending | [`boldsign-contract-sending/`](boldsign-contract-sending/) | Anyone sending documents for signature through the BoldSign MCP server in an AI assistant. The assistant confirms every signer, shows a preview and sends only after you approve. See its [README](boldsign-contract-sending/README.md) |
+
+The rest of this page covers the `BoldSign/` integration skill.
+
 ## What this repository includes
 
 ```text
